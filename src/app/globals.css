@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --marra-bg: #FAF8F8;
+  --marra-card: #FFFFFF;
+  --marra-border: #ECE5E7;
+  --marra-wine-soft: #F1E6E9;
+  --marra-wine-light: #D9BFC6;
+  --marra-wine: #A66B79;
+  --marra-wine-dark: #713B4B;
+  --marra-text: #343034;
+  --marra-muted: #6E656A;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--marra-bg);
+  color: var(--marra-text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9BFC6;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A66B79;
+}
+
+/* Utilitários para impressão de recibos e relatórios */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #1F1B1D !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}
