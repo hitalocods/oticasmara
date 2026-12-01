@@ -108,7 +108,7 @@ export default function PayablesPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="resp-table w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-marra-border bg-marra-bg/70 text-xs font-medium text-marra-muted">
                   <th className="px-4 py-3">Vencimento</th>

@@ -171,7 +171,7 @@ export default function ReportsPage() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
+                <table className="resp-table w-full text-left text-sm">
                   <thead>
                     <tr className="border-b border-marra-border bg-marra-bg/70 text-xs font-medium text-marra-muted">
                       {report.columns.map((col) => (

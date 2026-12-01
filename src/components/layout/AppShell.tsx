@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MarraLogo } from "@/components/brand/MarraLogo";
+import { TableLabeler } from "@/components/layout/TableLabeler";
 import { formatCurrency, formatDateBr } from "@/lib/format";
 
 export type StoreSettingsInfo = {
@@ -325,6 +326,7 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-marra-bg text-marra-text">
+      <TableLabeler />
       {/* Sidebar Desktop / Tablet Paisagem */}
       <aside className="no-print fixed inset-y-0 left-0 z-30 hidden lg:block lg:w-60 xl:w-64">
         {sidebarContent}
