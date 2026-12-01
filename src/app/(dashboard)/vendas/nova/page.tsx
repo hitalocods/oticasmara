@@ -776,9 +776,9 @@ export default function NewSalePage() {
                         {pay.installments.map((inst, iIdx) => (
                           <div
                             key={inst.installmentNumber}
-                            className="grid grid-cols-12 items-center gap-1.5 text-[11px]"
+                            className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-1.5 text-[11px] sm:grid-cols-[1.75rem_minmax(0,1fr)_minmax(0,1fr)]"
                           >
-                            <span className="col-span-2 text-marra-muted">
+                            <span className="text-marra-muted">
                               {inst.installmentNumber}x
                             </span>
                             <input
@@ -798,9 +798,9 @@ export default function NewSalePage() {
                                   )
                                 );
                               }}
-                              className="col-span-5 rounded-lg border border-marra-border bg-white px-2 py-1 text-[11px]"
+                              className="h-9 w-full min-w-0 rounded-lg border border-marra-border bg-white px-2 py-1 text-[11px]"
                             />
-                            <div className="col-span-5">
+                            <div className="col-start-2 min-w-0 sm:col-start-auto">
                               <CurrencyInput
                                 valueCents={inst.amountCents}
                                 onChangeCents={(c) => {

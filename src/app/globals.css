@@ -41,6 +41,26 @@ label,
   touch-action: manipulation;
 }
 
+/* Campos de data no iPhone: sem largura mínima própria (não vazam do cartão) */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+}
+
+input[type="date"]::-webkit-date-and-time-value,
+input[type="datetime-local"]::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
+
 /* Evita o zoom automático do iPhone ao focar em campos (exige >= 16px) */
 @media (max-width: 767px) {
   input,
