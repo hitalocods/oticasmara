@@ -31,6 +31,7 @@ import {
 import { cn } from "@/lib/utils";
 import { MarraLogo } from "@/components/brand/MarraLogo";
 import { TableLabeler } from "@/components/layout/TableLabeler";
+import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { formatCurrency, formatDateBr } from "@/lib/format";
 
 export type StoreSettingsInfo = {
@@ -365,6 +366,7 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <InstallAppButton />
             <Link
               href="/vendas/nova"
               className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-marra-wine-dark px-3 sm:px-3.5 text-xs font-medium text-white transition-colors hover:bg-marra-wine"
