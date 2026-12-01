@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Download, Share, SquarePlus, X, MoreVertical } from "lucide-react";
 
 type BeforeInstallPromptEvent = Event & {
@@ -92,10 +93,19 @@ export function InstallAppButton({ variant = "header" }: { variant?: "header" | 
         </button>
       )}
 
-      {help && (
-        <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center">
-          <div className="absolute inset-0 bg-marra-text/40" onClick={() => setHelp(false)} />
-          <div className="relative z-10 m-3 w-full max-w-sm rounded-2xl border border-marra-border bg-white p-5 shadow-popover">
+      {help &&
+        createPortal(
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-4"
+          style={{
+            paddingTop: "max(1rem, env(safe-area-inset-top))",
+            paddingBottom: "max(1rem, env(safe-area-inset-bottom))",
+          }}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="fixed inset-0 bg-marra-text/40" onClick={() => setHelp(false)} />
+          <div className="relative z-10 my-auto max-h-full w-full max-w-sm overflow-y-auto rounded-2xl border border-marra-border bg-white p-5 shadow-popover">
             <button
               type="button"
               onClick={() => setHelp(false)}
@@ -152,8 +162,9 @@ export function InstallAppButton({ variant = "header" }: { variant?: "header" | 
               </ol>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   );
 }
