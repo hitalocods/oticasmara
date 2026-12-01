@@ -14,8 +14,9 @@ build/
 .env.*.local
 
 # Local Database & Private Storage (LGPD)
-data/
-storage/
+/data/
+/storage/
+.next-verify/
 
 # Logs & OS
 npm-debug.log*
