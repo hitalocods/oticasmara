@@ -24,6 +24,8 @@ body {
   color: var(--marra-text);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+  touch-action: pan-x pan-y;
+  overflow-x: hidden;
 }
 
 html {
@@ -61,8 +63,8 @@ input[type="datetime-local"]::-webkit-date-and-time-value {
   margin: 0;
 }
 
-/* Evita o zoom automático do iPhone ao focar em campos (exige >= 16px) */
-@media (max-width: 767px) {
+/* Evita o zoom automático no iPhone e tablet (iPad/Android) ao focar em campos (exige >= 16px) */
+@media (pointer: coarse), (hover: none), (max-width: 1024px) {
   input,
   select,
   textarea {
