@@ -1,8 +1,14 @@
-// Service worker mínimo para permitir instalar o app (PWA).
-// Não guarda dados em cache: informações de clientes/receitas sempre vêm do servidor.
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
-self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-  event.respondWith(fetch(event.request));
+// Service worker mínimo (v2) para permitir instalar o app (PWA).
+// Não intercepta navegações nem faz respondWith(fetch) para evitar falha em
+// redirecionamentos (/ -> /login) no Safari/iPadOS e tablets.
+self.addEventListener("install", () => {
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener("fetch", () => {
+  // Deixa o navegador tratar todas as requisições nativamente (sem cache de dados).
 });

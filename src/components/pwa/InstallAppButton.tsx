@@ -37,7 +37,10 @@ export function InstallAppButton({ variant = "header" }: { variant?: "header" | 
     setIos(isIOS());
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker
+        .register("/sw.js", { updateViaCache: "none" })
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {});
     }
 
     const onPrompt = (e: Event) => {
